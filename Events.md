@@ -1,3 +1,6 @@
+Allow that objects flow through the hub
+
+* Events trigger flow
 * Default event 'created' and 'updated'
 * Custom Event
 * Connect objects to flows
