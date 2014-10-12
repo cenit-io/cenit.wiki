@@ -1,4 +1,4 @@
-Suppose that you want export all the product objects with a pretty JSON export.
+Suppose that you want export all the product objects with a pretty JSON format.
 
 1. In the navigation sidebar click in Product.
 
