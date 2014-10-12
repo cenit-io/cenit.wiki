@@ -8,8 +8,6 @@ Models are load from Jsons Schemas
 
 [[Payment]]
 
-[[Return]]
-
 [[Inventory]]
 
 [[Customer]]
