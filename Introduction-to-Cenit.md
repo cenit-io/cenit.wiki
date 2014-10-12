@@ -13,6 +13,7 @@ Follow all the convention propose for wombat for contribute with the community i
 * Registre the object using Json Schema, in the future will be sported XML Schema too.
 * Not center e-commerce like the main source of data, focus in ERP with other kind of transaction like Purchase Orders not usually in e-commerces. 
 * Intent cover other specific domains like booking travel.
+* Internal asincrona communication using RabittMQ like middleware.
 * Use RailAdmin like front.
 * Include chart in dashboard.
 
