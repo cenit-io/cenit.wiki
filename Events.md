@@ -1,4 +1,9 @@
-Allow that objects flow through the hub
+Allow that objects flow through the hub.
+
+The creation of new objects and/or changes in existing objects will result in events. These events ultimately result in calls being made to various Flows in your integrations as well as your endpoint.
+
+Events are invisible to your integrations. Your integrations only deal with receiving and returning objects. They are, however, impacted by events since the events are responsible for determining when your integration’s webhooks are called.
+
 
 * Events trigger flow
 * Default event 'created' and 'updated'
