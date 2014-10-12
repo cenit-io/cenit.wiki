@@ -10,9 +10,9 @@ Follow all the conventions proposed for Wombat to contribute with the community 
 
 ## New Features in Cenit
 * Complete open source commerce integration solution.
-* Registre the object using Json Schema, in the future will be sported XML Schema too.
-* Not center e-commerce like the main source of data, focus in ERP with other kind of transaction like Purchase Orders not usually in e-commerces. 
-* Intent cover other specific domains like booking travel.
+* Registration of objects using Json Schema. Now we are working to support XML Schema too.
+* E-commerces are one of the sources where are generate transactional data, besides we focus our attention in others sources such as ERP, POS, where occurs other kinds of transactions that are not usually in e-commerces. 
+* Intent cover other specific commerce domains like booking travel.
 * Internal asincrona communication using RabittMQ like middleware.
 * Use RailAdmin like front.
 * Include chart in dashboard.
