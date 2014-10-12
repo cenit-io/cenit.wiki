@@ -6,6 +6,7 @@ Welcome to the cenit wiki!
 
 1. [[Introduction to Cenit ]]
 2. [[General Features]]
+3. [[How it work?]]
 
 ### Configuration
 
