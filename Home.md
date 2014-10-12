@@ -1,7 +1,5 @@
 Welcome to the cenit wiki!
 
-[[Troubleshoot? check me first|Troubleshoot]]
-
 ### Overview
 
 1. [[Introduction to Cenit ]]
@@ -10,9 +8,8 @@ Welcome to the cenit wiki!
 
 ### Configuration
 
-1. [[Base Cenit configuration|Base configuration]]
-2. [[Dynamic Models]]
-3. [[Events]]
-4. [[Webhooks]]
-5. [[Connections]]
-6. [[Flows]]
+1. [[Dynamic Models]]
+2. [[Events]]
+3. [[Webhooks]]
+4. [[Connections]]
+5. [[Flows]]
