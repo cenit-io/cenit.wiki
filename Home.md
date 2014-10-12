@@ -14,5 +14,5 @@ Welcome to the cenit wiki!
 4. [[Connections]]
 5. [[Flows]]
 
-### How to do?
+### Recipes
 1. [[ Pretty JSON export ]]
