@@ -1,4 +1,10 @@
-Integrator for commerce solution inspired in [[Wombat|https://support.wombat.co/hc/en-us]] that offer an alternative open source solution now in development that could be a complement options for developer.
+**Integrator for commerce solutions** inspired in [[Wombat|https://support.wombat.co/hc/en-us]] offer an open source alternative solution, now **in develop** could be a complement options for developer.
+
+With Cenit can benefice the next kind of systems: 
+
+**ERP /Accounting  / Customer Service / Customer Support / Credit Card Processing / CRM / Ecommerce / Email /  Fulfillment / Inventory / Marketing / Logistics / POS / Shipping / Store / Booking Travel**
+
+This systems can interchange json objects using straight forward approach, the object are register using Json Schema. Cenit provide router logic for message, define events that trigger flows with a rich logic behind. 
 
 Follow all the convention propose for wombat for contribute with the community in the develop of connection with endpoint and there party solutions.
 
@@ -11,5 +17,3 @@ Follow all the convention propose for wombat for contribute with the community i
 * Include chart in dashboard.
 
 [[Cenit roadmap | https://trello.com/b/CMlChA1Q/cenit-roadmap ]]
-
-
