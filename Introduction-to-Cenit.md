@@ -4,9 +4,9 @@ With Cenit are could benefit the next kind of systems:
 
 **ERP /Accounting  / Customer Service / Customer Support / Credit Card Processing / CRM / Ecommerce / Email /  Fulfillment / Inventory / Marketing / Logistics / POS / Shipping / Store / Booking Travel**
 
-This systems can interchange json objects using straight forward approach, the object are register using Json Schema. Cenit provides router logic for message and defining events that trigger flows with a wide logic behind. 
+This systems can interchange json objects using straight forward approach, the objects are register using Json Schema. Cenit provides router logic for message and manage events that trigger flows with a wide logic behind. 
 
-Follow all the convention proposed for wombat for contribute with the community in the develop of connection with endpoint and there party solutions.
+Follow all the conventions proposed for Wombat to contribute with the community in the develop of connections with endpoints and three party solutions.
 
 ## New Features in Cenit
 * Complete open source commerce integration solution.
