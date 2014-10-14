@@ -1,4 +1,4 @@
-![cenit](http://en.wikipedia.org/wiki/Zenith#mediaviewer/File:Zenith-Nadir-Horizon.svg)
+![cenit](http://es.wikipedia.org/wiki/Cenit#mediaviewer/File:Celestial-sphere-ES.svg)
 
 The _cenit_ (en: zenith) is an imaginary point directly "above" a particular location, on the imaginary celestial sphere.
 
