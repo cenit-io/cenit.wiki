@@ -1,3 +1,5 @@
+![cenit](http://en.wikipedia.org/wiki/Zenith#mediaviewer/File:Zenith-Nadir-Horizon.svg)
+
 The _cenit_ (en: zenith) is an imaginary point directly "above" a particular location, on the imaginary celestial sphere.
 
 **Integrator for commerce solutions** inspired in [[Wombat|https://support.wombat.co/hc/en-us]] offer an open source alternative solution, now **in develop** could be a complement options for developers. 
