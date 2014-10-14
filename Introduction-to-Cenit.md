@@ -1,14 +1,16 @@
 The _cenit_ (en: zenith) is an imaginary point directly "above" a particular location, on the imaginary celestial sphere.
 
-**Integrator for commerce solutions** inspired in [[Wombat|https://support.wombat.co/hc/en-us]] offer an open source alternative solution, now **in develop** could be a complement options for developer. 
+**Integrator for commerce solutions** inspired in [[Wombat|https://support.wombat.co/hc/en-us]] offer an open source alternative solution, now **in develop** could be a complement options for developers. 
 
-Special thanks to Wombat for making many [[integrations | https://github.com/wombat ]] open sources. 
+Special thanks to Wombat for making many [[integration codes | https://github.com/wombat ]] open sources. 
 
-With Cenit are could benefit the next kind of systems:
+With Cenit are could benefit organizations that has the next kind of systems:
 
 **ERP /Accounting  / Customer Service / Customer Support / Credit Card Processing / CRM / Ecommerce / Email /  Fulfillment / Inventory / Marketing / Logistics / POS / Shipping / Store / Booking Travel**
 
-This systems can interchange json objects using straight forward approach, the objects are register using Json Schema. Cenit provides router logic for message and manage events that trigger flows with a wide logic behind. 
+and want make integrations between them or with three party services. 
+
+This systems can interchange json objects using straight forward approach, the objects are register using Json Schema. Cenit provides router logic for message and manage custom events that trigger flows with a wide logic behind. 
 
 Follow all the conventions proposed for Wombat to contribute with the community in the develop of connections with endpoints and three party solutions.
 
