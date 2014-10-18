@@ -13,6 +13,7 @@ Welcome to the cenit wiki!
 3. [[Webhooks]]
 4. [[Connections]]
 5. [[Flows]]
+6. [[Transformations]]
 
 ### Recipes
 1. [[ Pretty JSON export ]]
