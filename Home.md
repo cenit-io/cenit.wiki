@@ -13,7 +13,15 @@ Welcome to the cenit wiki!
 3. [[Webhooks]]
 4. [[Connections]]
 5. [[Flows]]
-6. [[Transformations]]
+
+### Development Guide
+1. [[Dynamic Load Model Schemas]]
+2. [[Validations]]
+3. [[Transformations]]
+4. [[Versions]]
+5. [[Multi-tenancy]]
+
+### Integrations
 
 ### Recipes
 1. [[ Pretty JSON export ]]
