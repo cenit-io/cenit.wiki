@@ -8,7 +8,7 @@ Welcome to the cenit wiki!
 
 ### Configuration
 
-1. [[Data Types]]
+1. [[Model Schemas]]
 2. [[Events]]
 3. [[Webhooks]]
 4. [[Connections]]
