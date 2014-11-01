@@ -111,4 +111,40 @@ module Setup
 end
 ```
 
+ApiController has the responsibility to handler the push data request from endpoints.
+
+Now we can review the authorization method in ApiController.
+
+
+```ruby
+module Cenit
+  class ApiController < ActionController::Base
+  before_filter :save_request_data, :authorize
+  ...
+  end
+end
+
+```ruby
+protected
+def authorize
+  key = request.headers['X-Hub-Store']
+  token = request.headers['X-Hub-Access-Token']
+  connection = Setup::Connection.unscoped.find_by(key: key)
+
+  if connection && Devise.secure_compare(connection.authentication_token, token)
+    return true
+  else
+    Account.current = connection.account
+    response_handler = Handler.new(@message)
+    responder = response_handler.response('Unauthorized!', 401)
+    render json: responder, root: false, status: responder.code
+    return false
+  end
+end
+```
+
+Notice that we are using token authentication via header.
+
+The named param 'X-Hub-Store' for maintained consistence with Wombat integration, but you need are cleat about that not all endpoints are store.
+
 
