@@ -20,6 +20,7 @@ Welcome to the cenit wiki!
 3. [[Transformations]]
 4. [[Versions]]
 5. [[Multi-tenancy]]
+6. [[Endpoint authentication]]
 
 ### Integrations
 
