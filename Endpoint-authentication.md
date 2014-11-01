@@ -123,12 +123,16 @@ module Cenit
   ...
   end
 end
+```
+
+Authorize method
 
 ```ruby
 protected
 def authorize
   key = request.headers['X-Hub-Store']
   token = request.headers['X-Hub-Access-Token']
+
   connection = Setup::Connection.unscoped.find_by(key: key)
 
   if connection && Devise.secure_compare(connection.authentication_token, token)
@@ -147,4 +151,14 @@ Notice that we are using token authentication via header.
 
 The named param 'X-Hub-Store' for maintained consistence with Wombat integration, but you need are cleat about that not all endpoints are store.
 
+the param 'key' is used for find a connection.
 
+```ruby
+connection = Setup::Connection.unscoped.find_by(key: key)
+```
+
+finally we used devise for compare the param 'token' with 'authentication_token' in DB.
+
+```ruby
+Devise.secure_compare(connection.authentication_token, token)
+```
