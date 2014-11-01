@@ -157,7 +157,7 @@ the param 'key' is used for find a connection.
 connection = Setup::Connection.unscoped.find_by(key: key)
 ```
 
-finally we used devise for compare the param 'token' with 'authentication_token' in DB.
+Finally we used devise for compare the param 'token' with 'authentication_token' in DB.
 
 ```ruby
 Devise.secure_compare(connection.authentication_token, token)
