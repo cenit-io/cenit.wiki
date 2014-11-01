@@ -1,6 +1,6 @@
 The endpoint authentication use a pair (key, authentication_token).
 
-For key generate is used NumberGenerator module.
+For generate 'key' value is used NumberGenerator module.
 
 ```ruby
 module NumberGenerator
@@ -55,15 +55,60 @@ module Setup
 end
 ```
 
-Mongoid provide alias functionality, we use alias key for number
+Mongoid provide alias functionality, it is uses alias 'key' for 'number' field.
 
 ```ruby
   field :number, as: :key, type: String
 ```
-
 In the above example you can reference the field by `Connection#key`, but the field in the database is stored as `number`.
 
+the method 'generate_number' is override for change prefix to 'C'.
 
+```ruby
 
+def generate_number(options = {})
+  options[:prefix] ||= 'C'
+  super(options) 
+end
+```
+
+Now we will see how to add devise auth token to connections and how to use it in Push API authentication.
+
+```ruby
+module Setup
+  class Connection < Base
+    ...
+    devise :database_authenticatable
+
+    field :authentication_token, type: String
+    validates_uniqueness_of :authentication_token
+    ...
+  end
+end
+```
+
+Generate Authentication token
+```ruby
+module Setup
+  class Connection < Base
+    ...
+    before_save :ensure_authentication_token
+
+    def ensure_authentication_token
+      self.authentication_token ||= generate_authentication_token
+    end
+    ...
+    private
+
+      def generate_authentication_token
+        loop do
+          token = Devise.friendly_token
+          break token unless User.where(authentication_token: token).first
+        end
+      end
+    ...
+  end
+end
+```
 
 
