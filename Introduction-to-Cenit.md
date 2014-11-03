@@ -2,6 +2,10 @@ The _cenit_ (en: zenith) is an imaginary point directly "above" a particular loc
 
 **Integrator for commerce solutions** inspired in [[Wombat|https://support.wombat.co/hc/en-us]] offer an open source alternative solution, now **in develop** could be a complement options for developers. 
 
+The hub is a messaging system that pulls events as they happen from your endpoints, and using it’s customizable routing and decision layer helps to direct the messages to independent integrations.
+
+These integrations connect to key line of business applications for accounting, logistics, customer support and much more.
+
 Special thanks to Wombat for making many [[integration codes | https://github.com/wombat ]] open sources. 
 
 With Cenit are could benefit organizations that has the next kind of systems:
