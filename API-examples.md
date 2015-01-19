@@ -219,7 +219,6 @@ collection @connections
 extends "setup/connections/show"
 ```
 
-
 ```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections.json
 ```
@@ -284,6 +283,24 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 ```
 
 # Show: GET /connections/add-product.json
+
+```ruby
+# /setup/connections_controller.rb
+def show
+end
+```
+
+```ruby
+# /setup/connections/show.json.rabl
+
+object @connection
+attributes :name, :slug, :url, :key, :token
+child(:connection_roles, object_root: false) do
+  attributes :name, :slug
+  child(:webhooks, object_root: false) {attributes :name, :slug, :path, :purpose}
+end
+```
+
 ```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections/add-product.json
 ```
