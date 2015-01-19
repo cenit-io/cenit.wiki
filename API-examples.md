@@ -1,5 +1,24 @@
 #Webhooks
 
+Controller
+
+```ruby
+# /setup/webhooks_controller.rb
+def create
+  @webhook = Setup::Webhook.new(permited_attributes)
+  if @webhook.save
+    render json: @webhook, status: :created, location: @webhook
+  else
+    render json: @webhook.errors, status: :unprocessable_entity
+  end
+end
+
+...
+def permited_attributes 
+  params[:webhook].permit(:name, :path, :purpose, :data_type_id, :connection_roles_attributes)
+end
+```
+
 ## Create: POST /webhooks.json
 
 ```
