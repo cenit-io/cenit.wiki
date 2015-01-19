@@ -16,9 +16,7 @@ Welcome to the cenit wiki!
 
 ### Setup API
 
-1. [[Webhooks]]
-2. [[Connections]]
-3. [[Flows]]
+1. [[API examples]]
 
 ### Development Guide
 1. [[Dynamic Load Model Schemas]]
