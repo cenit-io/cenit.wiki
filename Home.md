@@ -14,6 +14,12 @@ Welcome to the cenit wiki!
 4. [[Connections]]
 5. [[Flows]]
 
+### Setup API
+
+1. [[Webhooks]]
+2. [[Connections]]
+3. [[Flows]]
+
 ### Development Guide
 1. [[Dynamic Load Model Schemas]]
 2. [[Validations]]
