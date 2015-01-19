@@ -17,6 +17,63 @@ curl --data @./webhook.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Ac
 }
 ```
 
+## GET /webhooks.json
+
+```
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/webhooks.json
+```
+
+```json
+[
+    {
+        "name": "Update Product",
+        "slug": "update-product",
+        "path": "update_product",
+        "purpose": "send",
+        "connection_roles": [
+            {
+                "name": "Seller",
+                "connections": [
+                    {
+                        "name": "Store I",
+                        "url": "http://localhost:3001"
+                    },
+                    {
+                        "name": "Store II",
+                        "url": "http://localhost:3002"
+                    }
+                ]
+            }
+        ],
+        "url_parameters": [],
+        "headers": []
+    },
+    {
+        "name": "Add Product",
+        "slug": "add-product",
+        "path": "update_product",
+        "purpose": "send",
+        "connection_roles": [
+            {
+                "name": "Seller",
+                "connections": [
+                    {
+                        "name": "Store I",
+                        "url": "http://localhost:3001"
+                    },
+                    {
+                        "name": "Store II",
+                        "url": "http://localhost:3002"
+                    }
+                ]
+            }
+        ],
+        "url_parameters": [],
+        "headers": []
+    }
+]
+```
+
 # Connections
 ## POST /connections.json
 
