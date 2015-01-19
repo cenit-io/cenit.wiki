@@ -1,3 +1,4 @@
+#Webhooks
 
 ## POST /webhooks.json
 
@@ -16,6 +17,7 @@ curl --data @./webhook.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Ac
 }
 ```
 
+# Connections
 ## POST /connections.json
 
 ```
@@ -30,47 +32,6 @@ curl --data @./connection.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User
    "slug": "store-i",
    "url": "http://localhost:3001"
   }
-}
-```
-
-## POST /connection_roles.json
-
-```
-curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles.json
-```
-
-```json
-{
- "connection_role": {
-    "name": "Seller",
-    "slug": "seller",
-    "webhooks_attributes": [
-        {
-          "name": "Update Product",
-          "slug": "update-product",
-          "path": "update_product",
-          "purpose": "send"
-        },
-        {
-          "name": "Add Product",
-          "slug": "add-product",
-          "path": "update_product",
-          "purpose": "send"
-        }
-    ],
-    "connections_attributes": [
-      {
-       "name": "Store I",
-       "slug": "store-i",
-       "url": "http://localhost:3001"
-      },
-      {
-       "name": "Store II",
-       "slug": "store-ii",
-       "url": "http://localhost:3002"
-      }
-    ]
-  }  
 }
 ```
 
@@ -142,4 +103,46 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 # GET /connections/add-product.json
 ```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections/add-product.json
+```
+
+# ConnectionRole
+## POST /connection_roles.json
+
+```
+curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles.json
+```
+
+```json
+{
+ "connection_role": {
+    "name": "Seller",
+    "slug": "seller",
+    "webhooks_attributes": [
+        {
+          "name": "Update Product",
+          "slug": "update-product",
+          "path": "update_product",
+          "purpose": "send"
+        },
+        {
+          "name": "Add Product",
+          "slug": "add-product",
+          "path": "update_product",
+          "purpose": "send"
+        }
+    ],
+    "connections_attributes": [
+      {
+       "name": "Store I",
+       "slug": "store-i",
+       "url": "http://localhost:3001"
+      },
+      {
+       "name": "Store II",
+       "slug": "store-ii",
+       "url": "http://localhost:3002"
+      }
+    ]
+  }  
+}
 ```
