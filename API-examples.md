@@ -205,6 +205,21 @@ curl --data @./connection.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User
 
 ## Index: GET /connections.json
 
+```ruby
+# /setup/connections_controller.rb
+def index
+  @connections = Setup::Connection.all
+end
+```
+
+```ruby
+# /setup/connections/index.json.rabl
+
+collection @connections
+extends "setup/connections/show"
+```
+
+
 ```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections.json
 ```
