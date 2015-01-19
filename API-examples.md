@@ -171,6 +171,23 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 # Connections
 ## Create: POST /connections.json
 
+```ruby
+# /setup/connections_controller.rb
+def create	  
+  @connection = Setup::Connection.new(permited_attributes)
+  if @connection.save
+    render json: @connection, status: :created, location: @connection
+  else
+    render json: @connection.errors, status: :unprocessable_entity
+  end
+end
+
+...
+def permited_attributes
+  params[:connection].permit(:name, :slug, :key, :url, :connection_roles_attributes)
+end
+```
+
 ```
 curl --data @./connection.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections.json
 ```
