@@ -74,6 +74,40 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 ]
 ```
 
+## GET /webhooks/update-product.json
+
+```
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/webhooks/update-product.json
+```
+
+```json
+{
+    "name": "Update Product",
+    "slug": "update-product",
+    "path": "update_product",
+    "purpose": "send",
+    "connection_roles": [
+        {
+            "name": "Seller",
+            "connections": [
+                {
+                    "name": "Store I",
+                    "url": "http://localhost:3001"
+                },
+                {
+                    "name": "Store II",
+                    "url": "http://localhost:3002"
+                }
+            ]
+        }
+    ],
+    "url_parameters": [],
+    "headers": []
+}
+```
+
+
+
 # Connections
 ## POST /connections.json
 
@@ -201,5 +235,86 @@ curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X
       }
     ]
   }  
+}
+```
+
+
+## GET /connection_roles.json
+
+```
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles.json
+```
+
+```json
+[
+    {
+        "name": "Seller",
+        "slug": "seller",
+        "webhooks": [
+            {
+                "name": "Update Product",
+                "slug": "update-product",
+                "path": "update_product",
+                "purpose": "send"
+            },
+            {
+                "name": "Add Product",
+                "slug": "add-product",
+                "path": "update_product",
+                "purpose": "send"
+            }
+        ],
+        "connections": [
+            {
+                "name": "Store I",
+                "slug": "store-i",
+                "url": "http://localhost:3001"
+            },
+            {
+                "name": "Store II",
+                "slug": "store-ii",
+                "url": "http://localhost:3002"
+            }
+        ]
+    }
+]
+```
+
+## GET /connection_roles/seller.json
+
+```
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles/seller.json
+```
+
+```json
+{
+    "name": "Seller",
+    "slug": "seller",
+    "webhooks": [
+        {
+            "name": "Update Product",
+            "slug": "update-product",
+            "path": "update_product",
+            "purpose": "send"
+        },
+        {
+            "name": "Add Product",
+            "slug": "add-product",
+            "path": "update_product",
+            "purpose": "send"
+        }
+    ],
+    "connections": [
+        {
+            "name": "Store I",
+            "slug": "store-i",
+            "url": "http://localhost:3001"
+        },
+        {
+            "name": "Store II",
+            "slug": "store-ii",
+            "url": "http://localhost:3002"
+        }
+    ]
 }
 ```
