@@ -114,6 +114,28 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 
 ## Show: GET /webhooks/update-product.json
 
+```ruby
+# /setup/webhooks_controller.rb
+def show
+end
+```
+
+```ruby
+#/setup/webhooks/show.json.rabl
+
+object @webhook
+
+attributes :name, :slug, :path, :purpose
+child(:connection_roles, object_root: false) do 
+  attributes :name
+  child(:connections, object_root: false){ attributes :name, :url} 
+end
+child(:data_type, object_root: false) {attributes :name, :slug}
+child(:data_type_response, object_root: false) {attributes :name, :slug}
+child(:url_parameters, object_root: false) {attributes :key, :value}
+child(:headers, object_root: false) {attributes :key, :value}
+```
+
 ```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/webhooks/update-product.json
 ```
