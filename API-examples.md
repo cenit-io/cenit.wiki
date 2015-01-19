@@ -1,9 +1,12 @@
 
 ## POST /webhooks.json
 
+```
 curl --data @./webhook.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/webhooks.json
+```
 
-# webhook.json
+```json
+// webhook.json
 {
   "webhook": {
       "name": "Add Product",
@@ -11,13 +14,16 @@ curl --data @./webhook.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Ac
       "purpose": "send"
   }
 }
+```
 
-# POST /connections.json
-========================
+## POST /connections.json
 
+```
 curl --data @./connection.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections.json
+```
 
-# connection.json
+```json
+//connection.json
 {
  "connection": {
    "name": "Store I",
@@ -25,12 +31,15 @@ curl --data @./connection.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User
    "url": "http://localhost:3001"
   }
 }
+```
 
-# POST /connection_roles.json
-=============================
+## POST /connection_roles.json
 
+```
 curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles.json
+```
 
+```json
 {
  "connection_role": {
     "name": "Seller",
@@ -63,7 +72,68 @@ curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X
     ]
   }  
 }
+```
 
 
-
+```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections.json
+```
+
+```json
+[
+    {
+        "name": "Store I",
+        "slug": "store-i",
+        "url": "http://localhost:3001",
+        "key": "C037574135",
+        "token": "8KA2ntkwNyxrayz1ifHj",
+        "connection_roles": [
+            {
+                "name": "Seller",
+                "slug": "seller",
+                "webhooks": [
+                    {
+                        "name": "Update Product",
+                        "slug": "update-product",
+                        "path": "update_product",
+                        "purpose": "send"
+                    },
+                    {
+                        "name": "Add Product",
+                        "slug": "add-product",
+                        "path": "update_product",
+                        "purpose": "send"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Store II",
+        "slug": "store-ii",
+        "url": "http://localhost:3002",
+        "key": "C776126437",
+        "token": "rzxsYBch2iLPsP8tH3ka",
+        "connection_roles": [
+            {
+                "name": "Seller",
+                "slug": "seller",
+                "webhooks": [
+                    {
+                        "name": "Update Product",
+                        "slug": "update-product",
+                        "path": "update_product",
+                        "purpose": "send"
+                    },
+                    {
+                        "name": "Add Product",
+                        "slug": "add-product",
+                        "path": "update_product",
+                        "purpose": "send"
+                    }
+                ]
+            }
+        ]
+    }
+]
+```
