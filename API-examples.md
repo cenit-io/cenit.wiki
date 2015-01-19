@@ -1,6 +1,6 @@
 #Webhooks
 
-Controller
+## Create: POST /webhooks.json
 
 ```ruby
 # /setup/webhooks_controller.rb
@@ -18,8 +18,6 @@ def permited_attributes
   params[:webhook].permit(:name, :path, :purpose, :data_type_id, :connection_roles_attributes)
 end
 ```
-
-## Create: POST /webhooks.json
 
 ```
 curl --data @./webhook.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/webhooks.json
