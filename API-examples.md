@@ -36,14 +36,7 @@ curl --data @./webhook.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Ac
 }
 ```
 
-## Index: GET /webhooks.json
-
-```ruby
-# /setup/webhooks_controller.rb
-def index
-  @webhooks = Setup::Webhook.all
-end
-```
+## Index: GET /webhooks
 
 ```ruby
 # /setup/webhooks_controller.rb
