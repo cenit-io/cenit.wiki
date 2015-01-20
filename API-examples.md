@@ -496,6 +496,25 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 ## Show: GET /connection_roles/54bc92036d6967233b0d0000
 
 ```
+# /setup/connections/show.json.rabl
+
+object @connection_role
+
+node(:id){|e| e.id.to_s }
+attributes :name
+
+child(:webhooks, object_root: false) do 
+  node(:id){|e| e.id.to_s }
+  attributes :name, :path, :purpose
+end  
+
+child(:connections, object_root: false) do 
+  node(:id){|e| e.id.to_s }
+  attributes :name, :url
+end  
+```
+
+```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles/seller.json
 ```
 
