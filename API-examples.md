@@ -65,7 +65,6 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 [
     {
         "name": "Update Product",
-        "slug": "update-product",
         "path": "update_product",
         "purpose": "send",
         "connection_roles": [
@@ -74,21 +73,22 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
                 "connections": [
                     {
                         "name": "Store I",
-                        "url": "http://localhost:3001"
+                        "id": "54bc92036d6967233b0a0000"
                     },
                     {
                         "name": "Store II",
-                        "url": "http://localhost:3002"
+                        "id": "54bc92036d6967233b0b0000"
                     }
-                ]
+                ],
+                "id": "54bc92036d6967233b0d0000"
             }
         ],
         "url_parameters": [],
-        "headers": []
+        "headers": [],
+        "id": "54bc92036d6967233b080000"
     },
     {
         "name": "Add Product",
-        "slug": "add-product",
         "path": "update_product",
         "purpose": "send",
         "connection_roles": [
@@ -97,22 +97,24 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
                 "connections": [
                     {
                         "name": "Store I",
-                        "url": "http://localhost:3001"
+                        "id": "54bc92036d6967233b0a0000"
                     },
                     {
                         "name": "Store II",
-                        "url": "http://localhost:3002"
+                        "id": "54bc92036d6967233b0b0000"
                     }
-                ]
+                ],
+                "id": "54bc92036d6967233b0d0000"
             }
         ],
         "url_parameters": [],
-        "headers": []
+        "headers": [],
+        "id": "54bc92036d6967233b090000"
     }
 ]
 ```
 
-## Show: GET /webhooks/update-product.json
+## Show: GET /webhooks/54bc92036d6967233b090000
 
 ```ruby
 # /setup/webhooks_controller.rb
@@ -142,8 +144,7 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 
 ```json
 {
-    "name": "Update Product",
-    "slug": "update-product",
+    "name": "Add Product",
     "path": "update_product",
     "purpose": "send",
     "connection_roles": [
@@ -152,17 +153,19 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
             "connections": [
                 {
                     "name": "Store I",
-                    "url": "http://localhost:3001"
+                    "id": "54bc92036d6967233b0a0000"
                 },
                 {
                     "name": "Store II",
-                    "url": "http://localhost:3002"
+                    "id": "54bc92036d6967233b0b0000"
                 }
-            ]
+            ],
+            "id": "54bc92036d6967233b0d0000"
         }
     ],
     "url_parameters": [],
-    "headers": []
+    "headers": [],
+    "id": "54bc92036d6967233b090000"
 }
 ```
 
