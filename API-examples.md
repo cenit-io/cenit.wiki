@@ -206,7 +206,8 @@ end
 
 ...
 def permited_attributes
-  params[:connection].permit(:name, :slug, :key, :url, :connection_roles_attributes)
+  params[:connection].permit(:id, :name, :url, 
+    connection_roles_attributes: [:id, :name, webhooks_attributes: [:id, :name, :path, :purpose]])
 end
 ```
 
