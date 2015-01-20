@@ -353,7 +353,7 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 ]
 ```
 
-# Show: GET /connections/add-product.json
+# Show: GET /connections/54bc92036d6967233b0b0000
 
 ```ruby
 # /setup/connections_controller.rb
@@ -373,7 +373,37 @@ end
 ```
 
 ```
-curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections/add-product.json
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connections/54bc92036d6967233b0b0000.json
+```
+
+```
+{
+    "name": "Store II",
+    "url": "http://localhost:3002",
+    "key": "C776126437",
+    "token": "rzxsYBch2iLPsP8tH3ka",
+    "connection_roles": [
+        {
+            "name": "Seller",
+            "webhooks": [
+                {
+                    "name": "Update Product",
+                    "path": "update_product",
+                    "purpose": "send",
+                    "id": "54bc92036d6967233b080000"
+                },
+                {
+                    "name": "Add Product",
+                    "path": "update_product",
+                    "purpose": "send",
+                    "id": "54bc92036d6967233b090000"
+                }
+            ],
+            "id": "54bc92036d6967233b0d0000"
+        }
+    ],
+    "id": "54bc92036d6967233b0b0000"
+}
 ```
 
 # ConnectionRole
