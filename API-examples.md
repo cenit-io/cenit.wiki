@@ -348,7 +348,7 @@ curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X
 ```
 
 
-## Index: GET /connection_roles.json
+## Index: GET /connection_roles
 
 ```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles.json
@@ -358,38 +358,38 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 [
     {
         "name": "Seller",
-        "slug": "seller",
         "webhooks": [
             {
                 "name": "Update Product",
-                "slug": "update-product",
                 "path": "update_product",
-                "purpose": "send"
+                "purpose": "send",
+                "id": "54bc92036d6967233b080000"
             },
             {
                 "name": "Add Product",
-                "slug": "add-product",
                 "path": "update_product",
-                "purpose": "send"
+                "purpose": "send",
+                "id": "54bc92036d6967233b090000"
             }
         ],
         "connections": [
             {
                 "name": "Store I",
-                "slug": "store-i",
-                "url": "http://localhost:3001"
+                "url": "http://localhost:3001",
+                "id": "54bc92036d6967233b0a0000"
             },
             {
                 "name": "Store II",
-                "slug": "store-ii",
-                "url": "http://localhost:3002"
+                "url": "http://localhost:3002",
+                "id": "54bc92036d6967233b0b0000"
             }
-        ]
+        ],
+        "id": "54bc92036d6967233b0d0000"
     }
 ]
 ```
 
-## Show: GET /connection_roles/seller.json
+## Show: GET /connection_roles/54bc92036d6967233b0d0000
 
 ```
 curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles/seller.json
@@ -398,32 +398,32 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 ```json
 {
     "name": "Seller",
-    "slug": "seller",
     "webhooks": [
         {
             "name": "Update Product",
-            "slug": "update-product",
             "path": "update_product",
-            "purpose": "send"
+            "purpose": "send",
+            "id": "54bc92036d6967233b080000"
         },
         {
             "name": "Add Product",
-            "slug": "add-product",
             "path": "update_product",
-            "purpose": "send"
+            "purpose": "send",
+            "id": "54bc92036d6967233b090000"
         }
     ],
     "connections": [
         {
             "name": "Store I",
-            "slug": "store-i",
-            "url": "http://localhost:3001"
+            "url": "http://localhost:3001",
+            "id": "54bc92036d6967233b0a0000"
         },
         {
             "name": "Store II",
-            "slug": "store-ii",
-            "url": "http://localhost:3002"
+            "url": "http://localhost:3002",
+            "id": "54bc92036d6967233b0b0000"
         }
-    ]
+    ],
+    "id": "54bc92036d6967233b0d0000"
 }
 ```
