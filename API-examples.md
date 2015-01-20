@@ -15,7 +15,9 @@ end
 
 ...
 def permited_attributes 
-  params[:webhook].permit(:name, :path, :purpose, :data_type_id, :connection_roles_attributes)
+  params[:webhook].permit(:id, :name, :path, :purpose, 
+        data_type_attributes: [:id, :name], 
+        connection_roles_attributes: [:id, :name, connections_attributes: [:id, :name, :url]])
 end
 ```
 
