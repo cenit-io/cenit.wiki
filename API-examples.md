@@ -589,7 +589,7 @@ end
 ```
 
 ```
-curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/flows.json
+curl --data @./flow.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/flows.json
 ```
 
 
@@ -679,7 +679,7 @@ end
 ```
 
 ```
-curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles/54bc22d46d696740cda00000.json
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/flows/54bc22d46d696740cda00000.json
 ```
 
 ```json
