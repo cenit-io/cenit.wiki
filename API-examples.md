@@ -417,6 +417,24 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 # ConnectionRole
 ## Create: POST /connection_roles.json
 
+```ruby
+# /setup/connection_roles_controller.rb
+def create
+  @connection_role = Setup::ConnectionRole.new(permited_attributes)
+  if @connection_role.save
+    render json: @connection_role, status: :created, location: @connection_role
+  else
+    render json: @connection_role.errors, status: :unprocessable_entity
+  end
+end
+...
+def permited_attributes
+  params[:connection_role].permit(:id, :name, 
+    webhooks_attributes: [ :id, :name, :path, :purpose], 
+    connections_attributes: [:id, :name, :url] )
+end
+```
+
 ```
 curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles.json
 ```
@@ -553,6 +571,22 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 
 # Flow
 ## Create: POST /flows.json
+
+```ruby
+# /setup/flows_controller.rb
+def create
+  @flow = Setup::Flow.new(permited_attributes)
+  if @flow.save
+    render json: @flow, status: :created, location: @flow
+  else
+    render json: @flow.errors, status: :unprocessable_entity
+  end
+end
+...
+def permited_attributes 
+  params[:flow].permit(:id, :name, :purpose, :active, :data_type_id, :connection_role_id, :webhook_id, :event_id)
+end
+```
 
 ```
 curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/flows.json
