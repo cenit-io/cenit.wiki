@@ -230,57 +230,57 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 [
     {
         "name": "Store I",
-        "slug": "store-i",
         "url": "http://localhost:3001",
         "key": "C037574135",
         "token": "8KA2ntkwNyxrayz1ifHj",
         "connection_roles": [
             {
                 "name": "Seller",
-                "slug": "seller",
                 "webhooks": [
                     {
                         "name": "Update Product",
-                        "slug": "update-product",
                         "path": "update_product",
-                        "purpose": "send"
+                        "purpose": "send",
+                        "id": "54bc92036d6967233b080000"
                     },
                     {
                         "name": "Add Product",
-                        "slug": "add-product",
                         "path": "update_product",
-                        "purpose": "send"
+                        "purpose": "send",
+                        "id": "54bc92036d6967233b090000"
                     }
-                ]
+                ],
+                "id": "54bc92036d6967233b0d0000"
             }
-        ]
+        ],
+        "id": "54bc92036d6967233b0a0000"
     },
     {
         "name": "Store II",
-        "slug": "store-ii",
         "url": "http://localhost:3002",
         "key": "C776126437",
         "token": "rzxsYBch2iLPsP8tH3ka",
         "connection_roles": [
             {
                 "name": "Seller",
-                "slug": "seller",
                 "webhooks": [
                     {
                         "name": "Update Product",
-                        "slug": "update-product",
                         "path": "update_product",
-                        "purpose": "send"
+                        "purpose": "send",
+                        "id": "54bc92036d6967233b080000"
                     },
                     {
                         "name": "Add Product",
-                        "slug": "add-product",
                         "path": "update_product",
-                        "purpose": "send"
+                        "purpose": "send",
+                        "id": "54bc92036d6967233b090000"
                     }
-                ]
+                ],
+                "id": "54bc92036d6967233b0d0000"
             }
-        ]
+        ],
+        "id": "54bc92036d6967233b0b0000"
     }
 ]
 ```
@@ -317,36 +317,31 @@ curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X
 
 ```json
 {
- "connection_role": {
-    "name": "Seller",
-    "slug": "seller",
-    "webhooks_attributes": [
+    "name": "Store II",
+    "url": "http://localhost:3002",
+    "key": "C776126437",
+    "token": "rzxsYBch2iLPsP8tH3ka",
+    "connection_roles": [
         {
-          "name": "Update Product",
-          "slug": "update-product",
-          "path": "update_product",
-          "purpose": "send"
-        },
-        {
-          "name": "Add Product",
-          "slug": "add-product",
-          "path": "update_product",
-          "purpose": "send"
+            "name": "Seller",
+            "webhooks": [
+                {
+                    "name": "Update Product",
+                    "path": "update_product",
+                    "purpose": "send",
+                    "id": "54bc92036d6967233b080000"
+                },
+                {
+                    "name": "Add Product",
+                    "path": "update_product",
+                    "purpose": "send",
+                    "id": "54bc92036d6967233b090000"
+                }
+            ],
+            "id": "54bc92036d6967233b0d0000"
         }
     ],
-    "connections_attributes": [
-      {
-       "name": "Store I",
-       "slug": "store-i",
-       "url": "http://localhost:3001"
-      },
-      {
-       "name": "Store II",
-       "slug": "store-ii",
-       "url": "http://localhost:3002"
-      }
-    ]
-  }  
+    "id": "54bc92036d6967233b0b0000"
 }
 ```
 
