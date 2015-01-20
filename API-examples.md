@@ -496,7 +496,7 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
 ## Show: GET /connection_roles/54bc92036d6967233b0d0000
 
 ```
-# /setup/connections/show.json.rabl
+# /setup/connection_roles/show.json.rabl
 
 object @connection_role
 
@@ -515,7 +515,7 @@ end
 ```
 
 ```
-curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles/seller.json
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles/54bc92036d6967233b0d0000.json
 ```
 
 ```json
@@ -548,5 +548,119 @@ curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kq
         }
     ],
     "id": "54bc92036d6967233b0d0000"
+}
+```
+
+# Flow
+## Create: POST /flows.json
+
+```
+curl --data @./connection_role.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/flows.json
+```
+
+
+## Index: GET /flows
+
+```
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/flows.json
+```
+
+```json
+[
+    {
+        "name": "Add Product",
+        "purpose": "send",
+        "active": true,
+        "data_type": {
+            "name": "Product",
+            "id": "54bc22d36d696740cd4c0000"
+        },
+        "event": {
+            "name": "Product on created_at",
+            "id": "54bc22d46d696740cd870000"
+        },
+        "id": "54bc22d46d696740cd9e0000"
+    },
+    {
+        "name": "Update Product",
+        "purpose": "send",
+        "active": true,
+        "data_type": {
+            "name": "Product",
+            "id": "54bc22d36d696740cd4c0000"
+        },
+        "event": {
+            "name": "Product on updated_at",
+            "id": "54bc22d46d696740cd8a0000"
+        },
+        "id": "54bc22d46d696740cda00000"
+    }
+]
+```
+
+## Show: GET /flows/54bc92036d6967233b0d0000
+
+```
+# /setup/flows/show.json.rabl
+
+object @flow
+
+node(:id){|e| e.id.to_s }
+attributes :name, :purpose, :active
+
+child(:connection_role, object_root: false) do 
+  node(:id){|e| e.id.to_s }
+  attributes :name
+  
+  child(:connections, object_root: false) do  
+    node(:id){|e| e.id.to_s }
+    attributes :name, :url
+  end   
+end
+
+child(:data_type, object_root: false) do 
+  node(:id){|e| e.id.to_s }
+  attributes :name
+end  
+
+child(:webhook, object_root: false) do 
+  node(:id){|e| e.id.to_s }
+  attributes :name, :path, :purpose
+end  
+
+child(:event, object_root: false) do
+  node(:id){|e| e.id.to_s }
+  attributes :name
+end  
+
+child(:schedule, object_root: false) do 
+  node(:id){|e| e.id.to_s }
+  attributes :name, :period, :active
+end   
+
+child(:batch, object_root: false) do 
+  node(:id){|e| e.id.to_s }
+  attributes :size
+end 
+```
+
+```
+curl -i -X GET -H 'X-User-Key: N074165467' -H 'X-User-Access-Token: GL3Vv62WX5kqDbhw12cL' -H 'Content-type:application/json' http://localhost:3000/hub/setup/connection_roles/54bc22d46d696740cda00000.json
+```
+
+```json
+{
+    "name": "Update Product",
+    "purpose": "send",
+    "active": true,
+    "data_type": {
+        "name": "Product",
+        "id": "54bc22d36d696740cd4c0000"
+    },
+    "event": {
+        "name": "Product on updated_at",
+        "id": "54bc22d46d696740cd8a0000"
+    },
+    "id": "54bc22d46d696740cda00000"
 }
 ```
