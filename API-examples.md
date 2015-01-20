@@ -216,14 +216,62 @@ curl --data @./connection.json -i -X POST -H 'X-User-Key: N074165467' -H 'X-User
 ```
 
 ```json
-//connection.json
-{
- "connection": {
-   "name": "Store I",
-   "slug": "store-i",
-   "url": "http://localhost:3001"
-  }
-}
+[
+    {
+        "name": "Store I",
+        "url": "http://localhost:3001",
+        "key": "C037574135",
+        "token": "8KA2ntkwNyxrayz1ifHj",
+        "connection_roles": [
+            {
+                "name": "Seller",
+                "webhooks": [
+                    {
+                        "name": "Update Product",
+                        "path": "update_product",
+                        "purpose": "send",
+                        "id": "54bc92036d6967233b080000"
+                    },
+                    {
+                        "name": "Add Product",
+                        "path": "update_product",
+                        "purpose": "send",
+                        "id": "54bc92036d6967233b090000"
+                    }
+                ],
+                "id": "54bc92036d6967233b0d0000"
+            }
+        ],
+        "id": "54bc92036d6967233b0a0000"
+    },
+    {
+        "name": "Store II",
+        "url": "http://localhost:3002",
+        "key": "C776126437",
+        "token": "rzxsYBch2iLPsP8tH3ka",
+        "connection_roles": [
+            {
+                "name": "Seller",
+                "webhooks": [
+                    {
+                        "name": "Update Product",
+                        "path": "update_product",
+                        "purpose": "send",
+                        "id": "54bc92036d6967233b080000"
+                    },
+                    {
+                        "name": "Add Product",
+                        "path": "update_product",
+                        "purpose": "send",
+                        "id": "54bc92036d6967233b090000"
+                    }
+                ],
+                "id": "54bc92036d6967233b0d0000"
+            }
+        ],
+        "id": "54bc92036d6967233b0b0000"
+    }
+]
 ```
 
 ## Index: GET /connections.json
