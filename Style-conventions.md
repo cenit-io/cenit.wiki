@@ -79,3 +79,22 @@ else
   something_else
 end
 ```
+
+* Leverage the fact that if and case are expressions which return a result.
+
+```ruby
+# bad
+if condition
+  result = x
+else
+  result = y
+end
+
+# good
+result =
+  if condition
+    x
+  else
+    y
+  end
+```
