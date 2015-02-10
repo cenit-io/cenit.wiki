@@ -98,3 +98,6 @@ result =
     y
   end
 ```
+
+other references
+[ruby style]( https://github.com/bbatsov/ruby-style-guide)
