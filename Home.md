@@ -25,6 +25,7 @@ Welcome to the cenit wiki!
 4. [[Versions]]
 5. [[Multi-tenancy]]
 6. [[Endpoint authentication]]
+7. [[Style conventions]]
 
 ### Integrations
 
