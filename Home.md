@@ -28,6 +28,9 @@ Welcome to the cenit wiki!
 7. [[Style conventions]]
 8. [[Contributing to code]]
 
+### Deploy
+1. [[Nginx and Unicorn]] 
+
 ### Integrations
 
 ### Recipes
