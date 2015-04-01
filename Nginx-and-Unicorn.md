@@ -16,10 +16,10 @@ Add the new folders
 ```
 deploy
 |_ /cenit
-|_/shared
-  |_/pids
-  |_/sockets
-  |_/log
+|_ /shared
+  |_ /pids
+  |_ /sockets
+  |_ /log
 ```
 
 ```
