@@ -1,6 +1,7 @@
 # Deploy CenitHub with Nginx and Unicorn
 
 ```
+sudo apt-get update
 sudo apt-get install nginx
 ```
 
