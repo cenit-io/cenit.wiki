@@ -129,6 +129,6 @@ end
 for run the project:
 
 ```
-  unicorn_rails -c config/unicorn.rb -D
+  bundle exec unicorn_rails -c config/unicorn.rb -D
   sudo service nginx restart
 ```
