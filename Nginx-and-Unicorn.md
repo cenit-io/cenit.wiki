@@ -132,3 +132,15 @@ for run the project:
   bundle exec unicorn_rails -c config/unicorn.rb -D
   sudo service nginx restart
 ```
+
+If you have some trouble with secret_key_base, you can generate a random secret key value:
+
+```ruby
+$ rake secret
+```	
+
+Then take this value and put it in config/initializers/secret_token.rb:
+
+```ruby
+Cenit::Application.config.secret_key_base = 'bla' # replace this
+```
