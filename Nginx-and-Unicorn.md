@@ -70,7 +70,14 @@ the project has in Gemfile
 gem 'unicorn'  
 ```
 
-and Unicorn Config is defined like
+Open up a blank unicorn.rb document, which will be saved inside config/ directory in your project:
+
+```
+vim config/unicorn.rb
+```
+
+Place the below block of code, modifying it as necessary:
+
 ```ruby
 # Set your full path to application.
 app_dir = File.expand_path('../../', __FILE__)
