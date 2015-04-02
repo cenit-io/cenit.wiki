@@ -8,19 +8,19 @@ sudo apt-get install nginx
 suppouse the name parent folder is 'deploy':
 
 ```
-deploy
-|_ /cenit
+deploy/
+\_ /cenit
 ```
 
 Add the new folders
 
 ```
 deploy
-|_ /cenit
-|_ /shared
-  |_ /pids
-  |_ /sockets
-  |_ /log
+\_ /cenit
+\_ /shared
+  \_ /pids
+  \_ /sockets
+  \_ /log
 ```
 
 ```
