@@ -18,6 +18,10 @@ Welcome to the cenit wiki!
 
 1. [[API examples]]
 
+### Shared Collections
+
+1. [[ Overview Shared Collections]]
+
 ### Development Guide
 1. [[Dynamic Load Model Schemas]]
 2. [[Validations]]
