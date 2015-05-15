@@ -1,7 +1,7 @@
 ```
 % tree
 .
-├── %filename%_collection.gemspec
+├── cenit-collection-%collection_name%.gemspec
 ├── Gemfile
 ├── .gitignore
 ├── .rspec
@@ -12,22 +12,26 @@
     └── console
     └── setup
 └── lib
-    └── %filename%_collection.rb
-    └── %filename%_collection
-        └── base.rb
-        └── version.rb
-        └── webhook_sets
-        └── translators
-        └── connections
-        └── events
-        └── flows
-        └── libraries
-    └── index.json
+    └── cenit
+        └── collection
+            └── %collection name%
+                 └── build.rb
+                 └── version.rb
+                 └── connections
+                 └── webhooks
+                 └── connection_sets
+                 └── translators
+                 └── events
+                 └── flows
+                 └── libraries
+            └── index.json
+            └── %collection name%.rb
 └── spec
-        └── %filename%_collection_spec.rb
-        └── spec_helper.rb
-        └── %filename%_collection
-            └── …
+    └── cenit
+        └── collection
+            └── %collection name%
+                └── cenit-collection-%collection name%_spec.rb
+                └── spec_helper.rb
         └── support
             └── samples
 
