@@ -1,7 +1,7 @@
 ```
 % tree
 .
-├── cenit-collection-%collection_name%.gemspec
+├── cenit-collection-<%= collection_name %>.gemspec
 ├── Gemfile
 ├── .gitignore
 ├── .rspec
@@ -14,9 +14,7 @@
 └── lib
     └── cenit
         └── collection
-            └── %collection name%
-                 └── build.rb
-                 └── version.rb
+            └── <%= collection_name %>
                  └── connections
                  └── webhooks
                  └── connection_sets
@@ -24,15 +22,16 @@
                  └── events
                  └── flows
                  └── libraries
-            └── index.json
-            └── %collection name%.rb
+                 └── index.json
+                 └── build.rb
+                 └── version.rb
+            └── <%= collection_name %>.rb
 └── spec
     └── cenit
         └── collection
-            └── %collection name%
-                └── cenit-collection-%collection name%_spec.rb
-                └── spec_helper.rb
-        └── support
-            └── samples
+            └── <%= collection_name %>_spec.rb
+        └── spec_helper.rb
+    └── support
+        └── samples
 
 ```
