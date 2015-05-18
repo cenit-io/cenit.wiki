@@ -1,4 +1,4 @@
-For crea te new shared collection repo follow the next steps:
+For create a new shared collection repo you can follow the next steps:
 
 ## Install cenit_cmd
 
@@ -41,7 +41,18 @@ Other options are:
 
 
 
-cenit_cmd create a folder with the structure:
+### The effect is this:
+
+* Creates the cenit-collection-foo directory
+* Seeds it with some basic files:
+* .gitignore, with the usual suspects predefined
+* Rakefile, setup with tasks for cenit_cmd, test (TODO: add rdoc, and rcov)
+* README, with your collection name and description 
+* LICENSE, MIT, with your name pre filled
+* spec/spec_helper
+* lib/cenit/collection/foo_gem.rb, placeholder library file
+
+### cenit_cmd create a folder with the structure:
 
 ```
 % tree
@@ -91,6 +102,13 @@ Create a new git and related GitHub's repository
 
     $ rake create_repo
 
+The effect is this command is:
+
+* this command Initializes a git repository
+* Sets up git@github.com:username/cenit-collection-foo.git as the origin git remote
+* Makes an initial commit
+* Creates up a new repository on GitHub and pushes to it
+
 If you have a collection in CenitHub you can export, that export the files with same structure that you need
 
 ```
@@ -132,7 +150,14 @@ Shared your collection in https://rubygems.org
 ```bash
 $ rake release
 ```
-        
+
+endeed do the last step you can putting it all together
+
+```bash
+# hack, hack, hack, commit, etc
+$ rake version:bump:patch release
+```
+
 ## More Details
 
 ### Upload your Shared Collection to Cenit Hub.
