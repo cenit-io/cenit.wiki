@@ -1,8 +1,21 @@
-For create a new shared collection repo you can follow the next steps:
+# cenit_cmd
+
+`cenit_cmd` is Command line utility gem to create new shared collections to be uses with Cenit Hub.
+
+Cenit is an open source social platform as a service for data and business integration.
+
+## overview
+
+For create and push a new shared collection repo to github and rubygems you can follow the next main steps:
+
+```bash
+$ cenit collection foo
+$ cd cenit-collection-foo
+$ rake create repo
+$ rake version:bump:patch release
+```
 
 ## Install cenit_cmd
-
-`cenit_cmd` is Command line utility gem to create new shared collections to be uses with CenitHub
 
     $ gem install cenit_cmd
 
