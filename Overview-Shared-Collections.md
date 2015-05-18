@@ -46,7 +46,7 @@ cenit_cmd create a folder with the structure:
 ```
 % tree
 .
-├── cenit-collection-<%= collection_name %>.gemspec
+├── cenit-collection-foo.gemspec
 ├── Gemfile
 ├── .gitignore
 ├── .rspec
@@ -70,11 +70,11 @@ cenit_cmd create a folder with the structure:
                  └── index.json
                  └── build.rb
                  └── version.rb
-            └── <%= collection_name %>.rb
+            └── foo.rb
 └── spec
     └── cenit
         └── collection
-            └── <%= collection_name %>_spec.rb
+            └── foo_spec.rb
         └── spec_helper.rb
     └── support
         └── samples
@@ -97,6 +97,10 @@ Create a new git and related GitHub's repository
 
 If you have a collection in CenitHub you can export, that export the files with same structure that you need
 
+```bash
+nano lib/cenit/collection.foo.rb
+```
+
 ```
 % subtree
 .
@@ -110,6 +114,9 @@ If you have a collection in CenitHub you can export, that export the files with 
    └── libraries
    └── index.json
 ```
+If you shared collection have dependencies with others collection repo, you need add those in
+
+
 
 Commit and push until you are happy with your changes
 ...
