@@ -94,7 +94,23 @@ Create a new git and related GitHub's repository
 ```bash
    $ rake create_repo
 ```
- 
+
+If you have a collection in CenitHub you can export, that export the files with same structure that you need
+
+```
+% subtree
+.
+└── foo
+   └── connections
+   └── webhooks
+   └── connection_sets
+   └── translators
+   └── events
+   └── flows
+   └── libraries
+   └── index.json
+```
+
 Commit and push until you are happy with your changes
 ...
         
