@@ -2,7 +2,7 @@ For crea te new shared collection repo follow the next steps:
 
 ## Install cenit_cmd
 
-cenit_cmd is Command line utility gem to create new shared collection in Cenit
+`cenit_cmd` is Command line utility gem to create new shared collections to be uses with CenitHub
 
     $ gem install cenit_cmd
 
@@ -85,21 +85,13 @@ cenit_cmd create a folder with the structure:
   
 Move to the new collection folder.
 
-```bash
-$ cd cenit-collection-foo
-``` 
-
+    $ cd cenit-collection-foo
+ 
 Create a new git and related GitHub's repository
 
-```bash
-   $ rake create_repo
-```
+    $ rake create_repo
 
 If you have a collection in CenitHub you can export, that export the files with same structure that you need
-
-```bash
-nano lib/cenit/collection.foo.rb
-```
 
 ```
 % subtree
@@ -114,9 +106,11 @@ nano lib/cenit/collection.foo.rb
    └── libraries
    └── index.json
 ```
-If you shared collection have dependencies with others collection repo, you need add those in
+If your shared collection has dependencies with others collection repo, you need add those in
 
-
+```bash
+nano lib/cenit/collection/foo.rb
+```
 
 Commit and push until you are happy with your changes
 ...
@@ -124,7 +118,7 @@ Commit and push until you are happy with your changes
 Generate a version
 
 ```bash
-   $ rake version:write
+$ rake version:write
 ```
     
 Tag and push release to git
