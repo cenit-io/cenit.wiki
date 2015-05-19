@@ -23,7 +23,7 @@ $ rake version:bump:patch release
 
     $ cenit collection foo
 
-By default its possible read the options from `./gitconfig`
+By default its possible read the options from `~/gitconfig`
 
 ### Bootstrap a new collection
 
