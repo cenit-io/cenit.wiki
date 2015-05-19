@@ -20,7 +20,7 @@ Welcome to the cenit wiki!
 
 ### Shared Collections
 
-1. [[ Overview Shared Collections]]
+1. [[how create a new shared collection repo]]
 
 ### Development Guide
 1. [[Dynamic Load Model Schemas]]
