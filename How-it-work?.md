@@ -1,5 +1,1 @@
-- Manage the interoperability between different endpoints, the main of that related with commerce systems.
-- Processes Data as a JSON representation.
-- Provides several Json Schemas that will cover many of the uses in commerce solutions.
-- The main model represent concepts in commerce, Sales Order, Purchase Order, Shipment, Inventory, Product, ...
-- All communication involves sending and/or requesting Json documents.
+`TODO`
