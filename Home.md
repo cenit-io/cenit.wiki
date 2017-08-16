@@ -1,4 +1,4 @@
-Welcome to the cenit wiki!
+Welcome to the Cenit IO wiki!
 
 ### Overview
 
