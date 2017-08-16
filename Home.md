@@ -7,11 +7,6 @@ Welcome to the Cenit IO wiki!
 4. [[Records creation]]
 
 ### Development Guide
-1. [[Dynamic Load Model Schemas]]
-2. [[Validations]]
-3. [[Transformations]]
-4. [[Versions]]
-5. [[Multi-tenancy]]
 6. [[Endpoint authentication]]
 7. [[Style conventions]]
 8. [[Contributing to code]]
