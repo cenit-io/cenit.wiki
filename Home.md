@@ -6,22 +6,6 @@ Welcome to the Cenit IO wiki!
 2. [[General Features]]
 4. [[Records creation]]
 
-### Configuration
-
-1. [[Data Types]]
-2. [[Events]]
-3. [[Webhooks]]
-4. [[Connections]]
-5. [[Flows]]
-
-### Setup API
-
-1. [[API examples]]
-
-### Shared Collections
-
-1. [[how create a new shared collection repo]]
-
 ### Development Guide
 1. [[Dynamic Load Model Schemas]]
 2. [[Validations]]
