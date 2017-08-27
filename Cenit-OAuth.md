@@ -88,7 +88,7 @@ The data type access scopes defines which operations and on which data types the
 
 Each scope, or a scope group, can be followed by a selector that defines, in a JSON format, on which data types the client is requesting authorization. If the selector is not present then it is understood that the authorization is requesting access to any data type, existing or not, at the moment of the authorization request. If the selector is present then the access only applies to the data types defined by the selector at the moment of the authorization request. The following examples show how a data type access scope can be defined:
 
-- read create
+- **read create**
 
   Request access to retrieve and create records on any data type.
 
@@ -98,7 +98,27 @@ Each scope, or a scope group, can be followed by a selector that defines, in a J
 
 - **create { "namespace": "Test"} read** 
 
-Request access to create records on the data types belonging to the namespace Test at the moment of the request and to retrieve records from any data type.The access scopes selectors are inspired on MongoDB query selectors and if the same access scope is present multiple times in the same request scope parameter then the respective selectors are combined in a single one, except when the access scope is declared with no selector, then all selector for such access scope are suppressed. For example:•read {"name": "A"} read {"name": "B"}Is equivalent to read {"$or": [{"name": "A"},{"name": "B"}]}.•read {"name": "A"} create readIs equivalent to read create.Incremental Grant AccessCenit OAuth grants access are incremental, which means that new authorizations requests for the same client does not overrides the previous grant but combine them. Access grants can be inspected at the Cenit homepage URL in the path /oauth_access_grant. For example at https://cenit.io the OAuth access grants can be found at:https://cenit.io/oauth_access_grantThe authorization request scope is stored in an access grant for the corresponding client and can be modified by the user thought the edit action.New authorization request scopes are combined with the previous stored at the corresponding access grant, incrementing that way the access grant for the corresponding client.Bad Authorization RequestIf the authorization request is not valid the authorization endpoint response code is 400 (bad request) and it will contains information about what makes the request invalid.Successful Authorization ResponseIn the authorization code flow the response to the authorization request is sent to the redirection URI defined in the redirect_uri parameter. The authorization code is added as a query parameter to the redirection URI using the application/x-www-form-urlencoded format. If the state parameter 
+Request access to create records on the data types belonging to the namespace Test at the moment of the request and to retrieve records from any data type.The access scopes selectors are inspired on MongoDB query selectors and if the same access scope is present multiple times in the same request scope parameter then the respective selectors are combined in a single one, except when the access scope is declared with no selector, then all selector for such access scope are suppressed. 
+
+For example:
+
+- **read {"name": "A"} read {"name": "B"}**
+
+  Is equivalent to read {"$or": [{"name": "A"},{"name": "B"}]}.
+
+- **read {"name": "A"} create read**
+
+  Is equivalent to read create.
+
+## Incremental Grant Access
+
+Cenit OAuth grants access are incremental, which means that new authorizations requests for the same client does not overrides the previous grant but combine them. Access grants can be inspected at the Cenit homepage URL in the path /oauth_access_grant. 
+
+For example at `https://cenit.io` the OAuth access grants can be found at:
+
+`https://cenit.io/oauth_access_grant`
+
+The authorization request scope is stored in an access grant for the corresponding client and can be modified by the user thought the edit action.New authorization request scopes are combined with the previous stored at the corresponding access grant, incrementing that way the access grant for the corresponding client.Bad Authorization RequestIf the authorization request is not valid the authorization endpoint response code is 400 (bad request) and it will contains information about what makes the request invalid.Successful Authorization ResponseIn the authorization code flow the response to the authorization request is sent to the redirection URI defined in the redirect_uri parameter. The authorization code is added as a query parameter to the redirection URI using the application/x-www-form-urlencoded format. If the state parameter 
 was present in the authorization request then it is also included in the query parameters of the redirection URI.For example:https://example.org/oauth/callback?code=ELTfbg5FpK1K8wk9P&state=UJ5xndxz9Skh9Us-ZahbAuthorization Denied ResponseIf the End-User denies the authorization request then the error response parameter is added as a query parameter to the redirection URI. If the state parameter was present in the authorization request then it is also included in the query parameters of the redirection URI.For example:https://example.org/oauth/callback?error=Access+denied&state=UJ5xndxz9Skh9Us-ZahbThe Token EndpointClients send tokens request to the token endpoint to obtain Access Tokens and optionally ID Tokensand Refresh Tokens.The URL for the Cenit OAuth token endpoint is the combination of the Cenit homepage URL and the path /{{oauth_path}}/token, where  oauth_path is a Cenit configuration option which default value is oauth.For example at https://cenit.io the authorization endpoint is:https://cenit.io/oauth/tokenThe Token RequestThe Client sends the token request parameters to the Token Endpoint using the HTTP POST methodand the form serialization. The following OAuth 2.0 request parameters are REQUIRED to accept atoken request:
 
 •grant_typeThe grant_type parameter defines the type of authorization grant the request is intended for. There are two possible values: authorization_code and refresh_token.
