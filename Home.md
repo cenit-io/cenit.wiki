@@ -2,17 +2,20 @@ Welcome to the Cenit IO wiki!
 
 ### Overview
 
-1. [[Introduction to Cenit ]]
-2. [[General Features]]
-4. [[Records creation]]
+- [[Introduction to Cenit ]]
+- [[General Features]]
+- [[Records creation]]
 
 ### Development Guide
-6. [[Endpoint authentication]]
-7. [[Style conventions]]
-8. [[Contributing to code]]
+
+- [[Endpoint authentication]]
+- [[Style conventions]]
+- [[Contributing to code]]
+- [[Importing first cross collection on Cenit local]]
 
 ### Deploy
-1. [[Nginx and Unicorn]] 
+
+- [[Nginx and Unicorn]] 
 
 ### Integrations
 
