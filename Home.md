@@ -12,6 +12,7 @@ Welcome to the Cenit IO wiki!
 - [[Style conventions]]
 - [[Contributing to code]]
 - [[Importing first cross collection on Cenit local]]
+- [[Cenit OAuth]]
 
 ### Deploy
 
