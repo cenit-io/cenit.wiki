@@ -58,11 +58,11 @@ A Cenit OAuth scope defines a Cenit access behavior. They can be classified into
 
 The access type scopes determine how the client can enjoy the granted authorization:
 
-- offline_access
+- **offline_access**
 
   The offline_access scope requests an OAuth 2.0 Refresh Token that can be used to obtain an Access Token that grants access to the other authorized scopes even when the End-User is not present, i.e,  not logged in.
 
-- auth
+- **auth**
 
   The auth scope authorizes the corresponding client Cenit App to authorize other applications to enjoy the same grants it has, except for the auth scope. This means that the corresponding Cenit App is able to generate an authorization response that contains an access token that can be sent to other applications to access Cenit.
 
@@ -70,15 +70,15 @@ The access type scopes determine how the client can enjoy the granted authorizat
 
 The following OpenID Connect scopes can be used in a Cenit OAuth authorization request:
 
-- openid
+- **openid**
 
   Request the presence of an ID Token in the authorization response that contains  End-User's identity information according to the other OpenID Connect scopes contained in the authorization grants. Including the openid scope is REQUIRED to be able to include other OpenID Connect scopes.
 
-- email
+- **email**
 
   Request access to the  End-User's email address.
 
-- profile
+- **profile**
 
   Requests access to the End-User's basic profile.
 
@@ -98,7 +98,7 @@ Each scope, or a scope group, can be followed by a selector that defines, in a J
 
 - **create { "namespace": "Test"} read** 
 
-Request access to create records on the data types belonging to the namespace Test at the moment of the request and to retrieve records from any data type.The access scopes selectors are inspired on MongoDB query selectors and if the same access scope is present multiple times in the same request scope parameter then the respective selectors are combined in a single one, except when the access scope is declared with no selector, then all selector for such access scope are suppressed. 
+Request access to create records on the data types belonging to the namespace Test at the moment of the request and to retrieve records from any data type.The access scopes selectors are inspired on MongoDB query selectors and if the same access scope is present multiple times in the same request scope parameter then the respective selectors are combined into a single one, except when the access scope is declared with no selector, then all selector for such access scope are suppressed. 
 
 For example:
 
@@ -112,33 +112,101 @@ For example:
 
 ## Incremental Grant Access
 
-Cenit OAuth grants access are incremental, which means that new authorizations requests for the same client does not overrides the previous grant but combine them. Access grants can be inspected at the Cenit homepage URL in the path /oauth_access_grant. 
+Cenit OAuth grants access are incremental, which means that new authorizations requests for the same client does not override the previous grant but combine them. Access grants can be inspected at the Cenit homepage URL in the path /oauth_access_grant. 
 
 For example at `https://cenit.io` the OAuth access grants can be found at:
 
 `https://cenit.io/oauth_access_grant`
 
-The authorization request scope is stored in an access grant for the corresponding client and can be modified by the user thought the edit action.New authorization request scopes are combined with the previous stored at the corresponding access grant, incrementing that way the access grant for the corresponding client.Bad Authorization RequestIf the authorization request is not valid the authorization endpoint response code is 400 (bad request) and it will contains information about what makes the request invalid.Successful Authorization ResponseIn the authorization code flow the response to the authorization request is sent to the redirection URI defined in the redirect_uri parameter. The authorization code is added as a query parameter to the redirection URI using the application/x-www-form-urlencoded format. If the state parameter 
-was present in the authorization request then it is also included in the query parameters of the redirection URI.For example:https://example.org/oauth/callback?code=ELTfbg5FpK1K8wk9P&state=UJ5xndxz9Skh9Us-ZahbAuthorization Denied ResponseIf the End-User denies the authorization request then the error response parameter is added as a query parameter to the redirection URI. If the state parameter was present in the authorization request then it is also included in the query parameters of the redirection URI.For example:https://example.org/oauth/callback?error=Access+denied&state=UJ5xndxz9Skh9Us-ZahbThe Token EndpointClients send tokens request to the token endpoint to obtain Access Tokens and optionally ID Tokensand Refresh Tokens.The URL for the Cenit OAuth token endpoint is the combination of the Cenit homepage URL and the path /{{oauth_path}}/token, where  oauth_path is a Cenit configuration option which default value is oauth.For example at https://cenit.io the authorization endpoint is:https://cenit.io/oauth/tokenThe Token RequestThe Client sends the token request parameters to the Token Endpoint using the HTTP POST methodand the form serialization. The following OAuth 2.0 request parameters are REQUIRED to accept atoken request:
+The authorization request scope is stored in an access grant for the corresponding client and can be modified by the user thought the edit action.
 
-•grant_typeThe grant_type parameter defines the type of authorization grant the request is intended for. There are two possible values: authorization_code and refresh_token.
+New authorization request scopes are combined with the previously stored at the corresponding access grant, incrementing that way the access grant for the corresponding client.
 
-•client_idA valid client identifier that should correspond with the authorized Cenit App.
+## Bad Authorization Request
 
-•client_secretA valid client secret token that should correspond with the authorized Cenit App.Depending on the value of the grant_type parameter there are also REQUIRED some of the following parameters:
+If the authorization request is not valid the authorization endpoint response code is 400 (bad request) and it will contain information about what makes the request invalid.
 
-•codeIf the grant_type parameter value is authorization_code then the code parameter is required and its value should be a valid authorization code obtained from an authorization request.
+## Successful Authorization Response
 
-•redirect_uriIf the grant_type parameter value is authorization_code then the redirect_uri parameter is required and it should exactly match one of the redirection URI values configured at the Cenit App identified by the client_id parameter.
+In the authorization code flow the response to the authorization request is sent to the redirection URI defined in the redirect_uri parameter. The authorization code is added as a query parameter to the redirection URI using the application/x-www-form-urlencoded format. If the state parameter 
+was present in the authorization request then it is also included in the query parameters of the redirection URI.
 
-•refresh_tokenIf the grant_type parameter value is refresh_token then the refresh_token parameter is required and its value should be a valid refresh token obtained from an authorization requestwith an offline_access scope.Token ResponsesThe response for a token request is always a JSON format content containing information about the request.If the token request success then the response code is 200 and the response body is a JSON document containing the following entries:
+For example:
 
-•access_tokenThe access token that can be used for an authorization header to access Cenit.
+`https://example.org/oauth/callback?code=ELTfbg5FpK1K8wk9P&state=UJ5xndxz9Skh9Us-Zahb`
 
-•token_typeThe OAuth 2.0 access token type, it should be the value Bearer.
+## Authorization Denied Response
 
-•created_atA time-stamp indicating when the access token was created.
+If the End-User denies the authorization request then the error response parameter is added as a query parameter to the redirection URI. If the state parameter was present in the authorization request then it is also included in the query parameters of the redirection URI.
 
-•token_spanThe span time in seconds the token will still valid, usually 3600s.
+For example:
 
-•id_tokenIf the authorization grant include openid scopes then the entry id_token contains an ID Token conforming according to such scopes. If the token request does not success then the response code is 400 and the response body is a JSONdocument containing just one entry: errors. The errors entry value is an array of the errors that madethe token request invalid, for example: Code missing, Refresh token missing...Using Access TokensValid access tokens can be used to access the Cenit API by including the Authorization header whose value  is the combination of the access token type and the access token value, for example:Bearer ntM5zxdfzEo8CZzN7BxiQwEyNAUwxq-ppxxLCVJGfxaicT2HsZot7E2bPGJ5If the access token expires then the client should get a new one, either by starting a new authorization code flow or by making a token request to the token endpoint using a refresh token previously obtained.
+`https://example.org/oauth/callback?error=Access+denied&state=UJ5xndxz9Skh9Us-Zahb`
+
+## The Token Endpoint
+
+Clients send tokens request to the token endpoint to obtain Access Tokens and optionally ID Tokensand Refresh Tokens.The URL for the Cenit OAuth token endpoint is the combination of the Cenit homepage URL and the path `/{{oauth_path}}/token, where  oauth_path is a Cenit configuration option which default value is oauth.For example at `https://cenit.io` the authorization endpoint is:
+
+`https://cenit.io/oauth/token`
+
+## The Token Request
+
+The Client sends the token request parameters to the Token Endpoint using the HTTP POST methodand the form serialization. The following OAuth 2.0 request parameters are REQUIRED to accept atoken request:
+
+- **grant_type**
+
+  The grant_type parameter defines the type of authorization grant the request is intended for. There are two possible values: authorization_code and refresh_token.
+
+- **client_id** 
+
+  A valid client identifier that should correspond with the authorized Cenit App.
+
+- **client_secret**
+  
+  A valid client secret token that should correspond with the authorized Cenit App.
+
+Depending on the value of the grant_type parameter there are also REQUIRED some of the following parameters:
+
+  - **code**
+
+   If the grant_type parameter value is authorization_code then the code parameter is required and its value should be a valid authorization code obtained from an authorization request.
+
+- **redirect_uri**
+
+  If the grant_type parameter value is authorization_code then the redirect_uri parameter is required and it should exactly match one of the redirection URI values configured at the Cenit App identified by the client_id parameter.
+
+- **refresh_token**
+
+  If the grant_type parameter value is refresh_token then the refresh_token parameter is required and its value should be a valid refresh token obtained from an authorization request with an offline_access scope.
+
+## Token Responses
+
+The response for a token request is always a JSON format content containing information about the request.If the token request success then the response code is 200 and the response body is a JSON document containing the following entries:
+
+- **access_token**
+
+  The access token that can be used for an authorization header to access Cenit.
+
+- **token_type**
+
+  The OAuth 2.0 access token type, it should be the value Bearer.
+
+- **created_at**
+
+  A time-stamp indicating when the access token was created.
+
+- **token_span**
+
+  The span time in seconds the token will still valid, usually 3600s.
+
+- **id_token**
+
+  If the authorization grant includes openid scopes then the entry id_token contains an ID Token conforming according to such scopes. If the token request does not succeed then the response code is 400 and the response body is a JSON document containing just one entry: errors. The errors entry value is an array of the errors that make the token request invalid, for example: Code missing, Refresh token missing...
+
+## Using Access Tokens
+
+Valid access tokens can be used to access the Cenit API by including the Authorization header whose value  is the combination of the access token type and the access token value, for example:
+
+`Bearer ntM5zxdfzEo8CZzN7BxiQwEyNAUwxq-ppxxLCVJGfxaicT2HsZot7E2bPGJ5`
+
+If the access token expires then the client should get a new one, either by starting a new authorization code flow or by making a token request to the token endpoint using a refresh token previously obtained.
