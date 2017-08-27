@@ -143,7 +143,7 @@ For example:
 
 ## The Token Endpoint
 
-Clients send tokens request to the token endpoint to obtain Access Tokens and optionally ID Tokensand Refresh Tokens.The URL for the Cenit OAuth token endpoint is the combination of the Cenit homepage URL and the path `/{{oauth_path}}/token, where  oauth_path is a Cenit configuration option which default value is oauth.For example at `https://cenit.io` the authorization endpoint is:
+Clients send tokens request to the token endpoint to obtain Access Tokens and optionally ID Tokensand Refresh Tokens.The URL for the Cenit OAuth token endpoint is the combination of the Cenit homepage URL and the path `/{{oauth_path}}/token`, where  oauth_path is a Cenit configuration option which default value is oauth.For example at `https://cenit.io` the authorization endpoint is:
 
 `https://cenit.io/oauth/token`
 
