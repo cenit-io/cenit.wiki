@@ -13,6 +13,7 @@ Welcome to the Cenit IO wiki!
 - [[Contributing to code]]
 - [[Importing first cross collection on Cenit local]]
 - [[Cenit OAuth]]
+- [[User Creation via API]]
 
 ### Deploy
 
