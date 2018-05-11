@@ -46,7 +46,7 @@ Several transformations uses template engines as Erubis (ERB), Liquid, Handlebar
 and so they can be used to produce any kind of content type. For example, usually ERB is used to produce HTML content, but it can be used to produce JSON content:
 
 ```javascript
-{ "name”: "<%= source.name %>” }
+{ "name": "<%= source.name %>" }
 ```
 
 And in the same way a Liquid template can be used to produce HTML
@@ -57,7 +57,7 @@ And in the same way a Liquid template can be used to produce HTML
 or JSON
 
 ```javascript
-{ "name”: "{{name}}” }
+{ "name": "{{name}}" }
 ```
 
 The PRAWN template is an exception, it can just be used to produce PDF content and can only be written in Ruby so far.
