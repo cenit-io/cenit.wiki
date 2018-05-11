@@ -1,48 +1,111 @@
-## Add a sequence of transforms (XSLT) to FLOW
+In the early beginning of cenit there was only one model for transformation. We sacrifice a well design and implement an only one model `Translator` to not complicate the Rails Admin navigation menu with a lot of entries. Now that we support index/create actions for multiple sub-models in the same navigation entry it’s time
+to correct the past.
 
-One of the features more important that we need add are transformations as a final step in Flows.
+The Translator model (Transformation in the future) is now the root of a hierarchy of several models, each model correspond to a combination of the old translator fields
+type and style. Here is a tree representing such relation:
 
-For a Flow should be possible apply a sequence of transforms, for specify  transform we will use XSLT in this mode we continue using standards in Cenit.
+Template (Export)
 
-The specification for XSLT 3.0 is http://www.w3.org/TR/xslt-30/
+* liquid: `Setup::LiquidTemplate`
 
-The session "XML representation of JSON" in the specification is very important for us.
+* xslt: `Setup::XsltTemplate`
 
-With this approach we can transform 
+* html.erb: `Setup::ErbTemplate`
 
-   JSON to XML, 
+* js.erb: `Setup::ErbTemplate`
 
-as particular case
+* ruby: `Setup::RubyTemplate`
 
-  JSON to JSON. 
-
-
-## Testing the transformations
-
-These transformations should be possible test, for this reason Model Schemas has a require field Sample Schema.
-
-Additional ConnectionWebhook could has a Partial Schema that modify the original Model Schema in this case they should provide the sample partial schema too.
-
-Then with the sample data and the transformation, should be possible run the test of the transformation.
+* pdf.prawn: `Setup::PrawnTemplate`
 
 
-## XSLT in Rails
+Cenverter (Conversion)
 
-Nokogiri is a gen widely used in Rails, because is a dependency of Capybara famous testing gem.
+* liquid: `Setup::LiquidConverter`
 
-You can read more in http://craftingruby.com/posts/2014/01/14/transforming-xml-in-ruby-with-xslt-and-nokogiri.html
+* xslt: `Setup::XsltConverter`
 
-Sample code:
+* ruby: `Setup::RubyConverter`
 
-```ruby
-require 'nokogiri'
+* mapping: `Setup::MappingConverter`
 
-document = Nokogiri::XML(File.read('input.xml'))
-template = Nokogiri::XSLT(File.read('template.xslt'))
 
-transformed_document = template.transform(document)
+Parser (Import)
 
-File.open('output.html', 'w').write(transformed_document)
+* ruby: `Setup::RubyParser`
+
+
+Updater (Update)
+
+* ruby: `Setup::RubyUpdater`
+
+
+Depict this list, there are other transformations included, which does not match any old translator style, those are `Setup::HandlebarsTemplate` and `Setup::HandlebarsConverter`
+
+Several transformations uses template engines as Erubis (ERB), Liquid, Handlebars and XML Stylesheet. Lets know that when using such transformations they are just template engines
+and so they can be used to produce any kind of content type. For example, usually ERB is used to produce HTML content, but it can be used to produce JSON content:
+
+```javascript
+{ "name”: "<%= source.name %>” }
 ```
 
-With this approach is possible apply several transformations. 
+And in the same way a Liquid template can be used to produce HTML
+
+```html
+<h1>Name: {{name}}</h1>
+```
+or JSON
+
+```javascript
+{ "name”: "{{name}}” }
+```
+
+The PRAWN template is an exception, it can just be used to produce PDF content and can only be written in Ruby so far.
+
+XSLT templates should accomplish with the XML Transformation standard.
+
+The converters based on template engines such as Liquid, Handlebars and XSLT, can produce any content type too, as always they can be parsed using JSON, XML or and EDI parser
+supported by Cenit. For example, and XML transformation may produce a JSON content like this:
+
+```xml
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+ <xsl:output method="text" />
+
+ <xsl:template match="/">
+  { "name": "Converted <xsl:value-of select="/A/name" />" }
+ </xsl:template>
+
+</xsl:stylesheet>
+```
+Of course is simpler to use for this case a template like Liquid or Handlebars by writing directly
+
+```javascript
+{ "name": "Converted {{name}}" }
+```
+
+The converter will detect that the produced content has a JSON format and will parse it to create or update a record.
+So a Ruby converter with a code like this
+
+```ruby
+target.name = "#{source.name} (converted)"
+
+target.count = source.items.count
+
+target.total_price = source.items.inject(0) { |s, item| s + item.price }
+```
+
+can be written as a Liquid converter as follows
+
+```javascript
+{
+  "name": "{{source.name}} (converted)",
+  "count": "{{source.items.count}}",
+  "price": "{% eval source.items.inject(0) { |s, item| s + item.price } %}"
+}
+```
+
+Remember here the `eval` tag is a cenit extension to allow secure Ruby code evaluation into liquid templates.
+
+Finally lets try the Mapping Converters, we think you'll like them.
