@@ -9,6 +9,7 @@ Welcome to the Cenit IO wiki!
 - [[Importing first cross collection on Cenit local]]
 - [[Cenit OAuth]]
 - [[User Creation via API]]
+- [[Transformations]]
 - [[Integration with Spree]]
 - [[Style conventions]]
 - [[Contributing to code]]
