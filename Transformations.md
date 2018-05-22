@@ -40,7 +40,7 @@ Updater (Update)
 * ruby: `Setup::RubyUpdater`
 
 
-Depict this list, there are other transformations included, which does not match any old translator style, those are `Setup::HandlebarsTemplate` and `Setup::HandlebarsConverter`
+Despite this list, there are other transformations included, which does not match any old translator style, those are `Setup::HandlebarsTemplate` and `Setup::HandlebarsConverter`
 
 Several transformations uses template engines as Erubis (ERB), Liquid, Handlebars and XML Stylesheet. Lets know that when using such transformations they are just template engines
 and so they can be used to produce any kind of content type. For example, usually ERB is used to produce HTML content, but it can be used to produce JSON content:
