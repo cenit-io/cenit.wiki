@@ -8,4 +8,4 @@
 * Powerful transformation tools to translate and convert several formats into others.
 * Social networking features to share integration settings, we call them *Shared Collections*.
 * Export and import shared collections as a repo on Github and a gem in Rubygems.
-* [[Multi-tenantcy with shared-schema database | http://msdn.microsoft.com/en-us/library/aa479086.aspx
+* [[Multi-tenantcy with shared-schema database | http://msdn.microsoft.com/en-us/library/aa479086.aspx]]
