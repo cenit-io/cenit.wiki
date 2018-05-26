@@ -7,7 +7,7 @@ source.to_json
 there are some options that can be used for the build-in methods, perhaps the template should be pretty JSON formatted, or some properties must be excluded:
 
 ```ruby
-source.to_json(pretty: true, ignore: ‘id’)
+source.to_json(pretty: true, ignore: 'id')
 ```
 
 For the previous example where a data type is supposed to have the properties name and items where items is an association the above code will generate a JSON like this:
