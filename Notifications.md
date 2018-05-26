@@ -13,9 +13,9 @@ Now to send an email notification cenit should be configured to transform the so
 To transform the source event record, say for example an order that is created and so a notification must be sent to the custumer, there are two choices, configure a Template or a Conversion. A template should transform the source record into a format suitable to be parsed by cenit into a the email data type. For example a JSON Liquid template to transform an order into a message can have the following code, assuming the source data type for orders have the properties confirmation_email, order_number and custumer_name.
 ```javascript
 {
-  “to”: “{{confirmation_email}}”,
-  “subject”: “Order {{order_number}} confirmation.”,
-  “body”: “Dear {{costumer_name}} your order {{order_number}} have been successfully created.”
+  "to": "{{confirmation_email}}",
+  "subject": "Order {{order_number}} confirmation.",
+  "body": "Dear {{costumer_name}} your order {{order_number}} have been successfully created."
 }
 ```
 
