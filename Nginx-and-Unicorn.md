@@ -1,9 +1,6 @@
 # Deploy with Nginx and Unicorn
 
-```
-sudo apt-get update
-sudo apt-get install nginx
-```
+[Installing Passenger + Nginx](https://www.phusionpassenger.com/library/install/nginx/install/oss/bionic/)
 
 suppouse the name parent folder is 'deploy':
 
