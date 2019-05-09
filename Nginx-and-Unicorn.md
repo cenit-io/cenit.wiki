@@ -20,46 +20,17 @@ deploy
   \_ /log
 ```
 
-```
-cd /etc/nginx/sites-available
-```
+Inside cenit folder
 
-```
-vim default 
-```
 
-and the copy the next specification: 
+<pre>
+deploy
+<b>\_ /cenit</b>
+</pre>
 
-```
-upstream cenit {
-    # Path to Unicorn SOCK file
-    server unix:/home/ubuntu/deploy/shared/sockets/unicorn.cenit.sock fail_timeout=0;
-}
-
-server {
-    # Application root, as defined previously
-    root /home/ubuntu/deploy/cenit/public;
-
-    listen  80;
-    server_name localhost;
-
-    try_files $uri/index.html $uri @cenit;
-
-    access_log /var/log/nginx/cenit_access.log combined;
-    error_log /var/log/nginx/cenit_error.log;
-
-    location @cenit {
-        proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_set_header Host $http_host;
-        proxy_redirect off;
-        proxy_pass http://cenit;
-    }
-
-    error_page 500 502 503 504 /500.html;
-    client_max_body_size 4G;
-    keepalive_timeout 10;
-}
-```
+<pre>
+$ bundle install --deployment --without development test
+</pre>
 
 the project has in Gemfile
 
@@ -70,7 +41,7 @@ gem 'unicorn'
 Open up a blank unicorn.rb document, which will be saved inside config/ directory in your project:
 
 ```
-vim config/unicorn.rb
+$ vim config/unicorn.rb
 ```
 
 Place the below block of code, modifying it as necessary:
@@ -122,14 +93,156 @@ before_exec do |server|
   ENV['BUNDLE_GEMFILE'] = "#{app_dir}/Gemfile"
 end
 ```
+<pre>
+$ rake assets:precompile RAILS_ENV=production RACK_ENV=production
 
-for run the project:
+$ rake db:migrate RAILS_ENV=production RACK_ENV=production
+</pre>
+
+Create unicorn init script with app name (optional)
+
+<pre>
+$ sudo vi /etc/init.d/cenit
+</pre>
+
+note: field with BOLD need to be changed
+
+<pre>
+#!/bin/sh
+
+### BEGIN INIT INFO
+# Provides:          unicorn
+# Required-Start:    $all
+# Required-Stop:     $all
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: starts the unicorn app server
+# Description:       starts unicorn using start-stop-daemon
+### END INIT INFO
+
+set -e
+
+USAGE="Usage: $0 <start|stop|restart|upgrade|rotate|force-stop>"
+
+# app settings
+USER="<b>deploy</b>"
+APP_NAME="<b>appname</b>"
+APP_ROOT="<b>/home/$USER/$APP_NAME</b>"
+ENV="production"
+
+# environment settings
+PATH="/home/$USER/.rbenv/shims:/home/$USER/.rbenv/bin:$PATH"
+CMD="cd $APP_ROOT && bundle exec unicorn -c config/unicorn.rb -E $ENV -D"
+PID="$APP_ROOT/shared/pids/unicorn.pid"
+OLD_PID="$PID.oldbin"
+
+# make sure the app exists
+cd $APP_ROOT || exit 1
+
+sig () {
+  test -s "$PID" && kill -$1 `cat $PID`
+}
+
+oldsig () {
+  test -s $OLD_PID && kill -$1 `cat $OLD_PID`
+}
+
+case $1 in
+  start)
+    sig 0 && echo >&2 "Already running" && exit 0
+    echo "Starting $APP_NAME"
+    su - $USER -c "$CMD"
+    ;;
+  stop)
+    echo "Stopping $APP_NAME"
+    sig QUIT && exit 0
+    echo >&2 "Not running"
+    ;;
+  force-stop)
+    echo "Force stopping $APP_NAME"
+    sig TERM && exit 0
+    echo >&2 "Not running"
+    ;;
+  restart|reload|upgrade)
+    sig USR2 && echo "reloaded $APP_NAME" && exit 0
+    echo >&2 "Couldn't reload, starting '$CMD' instead"
+    $CMD
+    ;;
+  rotate)
+    sig USR1 && echo rotated logs OK && exit 0
+    echo >&2 "Couldn't rotate logs" && exit 1
+    ;;
+  *)
+    echo >&2 $USAGE
+    exit 1
+    ;;
+esac
+</pre>
+
+<pre>
+$ sudo chmod 755 /etc/init.d/cenit
+$ sudo update-rc.d cenit defaults
+</pre>
+
+Test service
+```
+$ sudo service cenit start  
+$ sudo service cenit stop
+```
+
+Configuring **NGNIX**
 
 ```
-  bundle exec unicorn_rails -c config/unicorn.rb -D
+$ cd /etc/nginx/sites-available
+```
+
+```
+$ vim default 
+```
+
+and the copy the next specification: 
+
+```
+upstream cenit {
+    # Path to Unicorn SOCK file
+    server unix:/home/ubuntu/deploy/shared/sockets/unicorn.cenit.sock fail_timeout=0;
+}
+
+server {
+    # Application root, as defined previously
+    root /home/ubuntu/deploy/cenit/public;
+
+    listen  80;
+    server_name localhost;
+
+    try_files $uri/index.html $uri @cenit;
+
+    access_log /var/log/nginx/cenit_access.log combined;
+    error_log /var/log/nginx/cenit_error.log;
+
+    location @cenit {
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Host $http_host;
+        proxy_redirect off;
+        proxy_pass http://cenit;
+    }
+
+    error_page 500 502 503 504 /500.html;
+    client_max_body_size 4G;
+    keepalive_timeout 10;
+}
+```
+
+restart nginx server
+
+```
   sudo service nginx restart
 ```
 
+if you did not use the optional step above you can run :
+```
+  bundle exec unicorn_rails -c config/unicorn.rb -D
+```
 If you have some trouble with secret_key_base, you can generate a random secret key value:
 
 ```ruby
