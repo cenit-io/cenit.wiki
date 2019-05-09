@@ -236,12 +236,12 @@ server {
 restart nginx server
 
 ```
-  sudo service nginx restart
+$ sudo service nginx restart
 ```
 
 if you did not use the optional step above you can run :
 ```
-  bundle exec unicorn_rails -c config/unicorn.rb -D
+$ bundle exec unicorn_rails -c config/unicorn.rb -D
 ```
 If you have some trouble with secret_key_base, you can generate a random secret key value:
 
