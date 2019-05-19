@@ -95,8 +95,6 @@ end
 ```
 <pre>
 $ rake assets:precompile RAILS_ENV=production RACK_ENV=production
-
-$ rake db:migrate RAILS_ENV=production RACK_ENV=production
 </pre>
 
 Create unicorn init script with app name (optional)
