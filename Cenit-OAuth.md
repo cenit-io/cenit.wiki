@@ -12,9 +12,9 @@ The Authorization Code Flow goes through the following steps:
 
 5. The authorization server sends back to the client an authorization code.
 
-6. The client requests a response using the authorization code at the token endpoint.7.The client receives a response that contains an access token in 
+6. The client requests a response using the authorization code at the token endpoint.
 
-the response body and possible an ID Token, if it was requested in the authorization request parameters.
+7. The client receives a response that contains an access token in the response body and possible an ID Token, if it was requested in the authorization request parameters.
 
 ## The Authorization Endpoint
 
