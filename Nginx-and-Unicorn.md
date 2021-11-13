@@ -79,6 +79,13 @@ REDIS_HOST: redis_private_ip
 $ bundle install --deployment --without development test
 </pre>
 
+
+To run redis use docker
+
+```
+docker run -d redis:5.0
+```
+
 the project has in Gemfile
 
 ```ruby
