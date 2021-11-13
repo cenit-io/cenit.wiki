@@ -86,6 +86,10 @@ To run redis use docker
 docker run -d redis:5.0
 ```
 
+Install rabbitmq including Management Plugin, to be able to see the dashboard UI.
+
+https://www.rabbitmq.com/install-debian.html
+
 the project has in Gemfile
 
 ```ruby
