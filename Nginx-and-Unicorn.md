@@ -28,6 +28,53 @@ deploy
 <b>\_ /cenit</b>
 </pre>
 
+
+Create a file for your environment variables on config/application.yml
+```
+MONGODB_URI: 'mongodb://#internal_ip:27017/production'
+DB_PROD: production
+
+UNICORN_CENIT_SERVER: true
+BASE_MULTIPLIER_ACTIVE_TASKS: 50
+UNICORN_CENIT_SERVER: true
+SCHEDULER_LOOKUP_INTERVAL: 8
+UNICORN_WORKERS: 8
+MAXIMUM_UNICORN_CONSUMERS: 8
+LOOKUP_SCHEDULER_OFF: false
+LOAD_DELAYED_MESSAGES_ON_START: true
+
+OAUTH_TOKEN_END_POINT: embedded
+
+NOTIFIER_EMAIL: sample@gmail.com
+EXCEPTION_RECIPIENTS: sample1@gmail.com, sample2@gmail.com
+GMAIL_USERNAME: sample@gmail.com
+GMAIL_PASSWORD: *******
+
+DEFAULT_FILE_STORE: Cenit::FileStore::AwsS3Default
+
+AWS_S3_BUCKET_PREFIX: existing_bucket_name
+AWS_ACCESS_KEY_ID: *******
+AWS_SECRET_ACCESS_KEY: ********
+
+
+# replace cenit.io for your domain
+SING_OUT_URL: http://cenit.io
+HOMEPAGE: https://cenit.io
+HOST: cenit.io
+
+UNICORN_WORKERS: 8
+MAXIMUM_UNICORN_CONSUMERS: 6
+
+# RabbitMQ
+RABBIT_MQ_USER: *****
+RABBIT_MQ_PASSWORD: *****
+
+REDIS_HOST: redis_private_ip
+
+'Setup::SystemNotification:attachment:uploader': EmbeddedUploader
+'Setup::Execution:attachment:uploader': EmbeddedUploader
+```
+
 <pre>
 $ bundle install --deployment --without development test
 </pre>
@@ -241,14 +288,6 @@ if you did not use the optional step above you can run :
 ```
 $ bundle exec unicorn_rails -c config/unicorn.rb -D
 ```
-If you have some trouble with secret_key_base, you can generate a random secret key value:
 
-```ruby
-$ rake secret
-```	
 
-Then take this value and put it in config/initializers/secret_token.rb:
-
-```ruby
-Cenit::Application.config.secret_key_base = 'bla' # replace this
-```
+The first user that you create in the UI will be the super admin.
