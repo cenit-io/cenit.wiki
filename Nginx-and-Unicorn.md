@@ -278,6 +278,65 @@ server {
 }
 ```
 
+with HTTPS should be something like this
+
+```
+server {
+  listen 80;
+  server_name cenit.io www.cenit.io;
+  return 301 https://$server_name$request_uri;
+}
+
+upstream cenit {
+    server unix:/home/ubuntu/deploy/shared/sockets/unicorn.cenit.sock fail_timeout=0;
+}
+
+server {
+    root /home/ubuntu/deploy/cenit/public;
+
+    listen 443;
+    ssl on;
+    ssl_certificate         /etc/nginx/ssl/cenit.io.crt;
+    ssl_certificate_key     /etc/nginx/ssl/cenitio.key;
+
+    ssl_protocols           TLSv1.2 TLSv1.1 TLSv1;
+    ssl_ciphers             "EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-SHA384:ECDHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA:ECDHE-RSA-AES128-SHA:DHE-RSA-AES256-SHA256:DHE-RSA-AES128-SHA256:DHE-RSA-AES256-SHA:DHE-RSA-AES128-SHA:ECDHE-RSA-DES-CBC3-SHA:EDH-RSA-DES-CBC3-SHA:AES256-GCM-SHA384:AES128-GCM-SHA256:AES256-SHA256:AES128-SHA256:AES256-SHA:AES128-SHA:DES-CBC3-SHA:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!MD5:!PSK:!RC4";
+    ssl_prefer_server_ciphers on;
+    ssl_session_cache shared:SSL:10m;
+
+    add_header Strict-Transport-Security "max-age=63072000; includeSubdomains; preload";
+
+    server_name localhost www.cenit.io cenit.io;
+    access_log /var/log/nginx/cenit_access.log combined;
+    error_log /var/log/nginx/cenit_error.log;
+
+    location ^~ /assets/ {
+      gzip_static on;
+      gzip_vary on;
+      expires max;
+      add_header Cache-Control public;
+    }
+
+    location / {
+      try_files $uri/index.html $uri @cenit;
+    }
+    
+    location @cenit {
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Host $http_host;
+        proxy_redirect off;
+        proxy_pass http://cenit;
+    }
+
+    try_files $uri @cenit @service;
+
+    error_page 500 502 503 504 /500.html;
+    client_max_body_size 4G;
+    keepalive_timeout 10;
+}
+```
+
 restart nginx server
 
 ```
